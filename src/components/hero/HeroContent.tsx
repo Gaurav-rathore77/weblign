@@ -36,7 +36,7 @@ const HeroContent = () => {
         readers and crawlers see the normal headline. Only opacity/transform are
         animated, and reduced-motion users get the static text immediately.
       */}
-      <h1 className="mt-5 max-w-[19ch] text-balance text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-[21ch] sm:text-5xl md:text-6xl xl:text-[4.1rem]">
+      <h1 className="mt-3 max-w-[19ch] text-balance text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-[21ch] sm:text-5xl md:text-6xl xl:text-[4.1rem]">
         <motion.span
           className="inline"
           initial="hidden"
@@ -80,12 +80,12 @@ const HeroContent = () => {
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.46, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
+        className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
       >
         {subheading}
       </motion.p>
 
-      <div className="mt-8 w-full sm:mt-9 sm:w-auto">
+      <div className="mt-5 w-full sm:mt-7 sm:w-auto">
         <HeroButtons />
       </div>
 
@@ -93,7 +93,7 @@ const HeroContent = () => {
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.78, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-7 w-full border-t border-white/10 pt-5"
+        className="mt-5 w-full border-t border-white/10 pt-5"
       >
         <HeroStats />
       </motion.div>

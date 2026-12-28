@@ -126,8 +126,8 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#09090B]/10 to-[#09090B]" />
       </div>
 
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl items-center px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-32 lg:px-8 lg:pb-28 lg:pt-36">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10 xl:grid-cols-[0.92fr_1.18fr] xl:gap-14">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-7xl items-center px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-20">
+        <div className="grid w-full items-center gap-10 lg:grid-cols-[0.95fr_1.15fr] lg:gap-8 xl:grid-cols-[0.92fr_1.18fr] xl:gap-12">
           <HeroContent />
 
           <motion.div
