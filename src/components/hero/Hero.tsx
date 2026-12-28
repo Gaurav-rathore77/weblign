@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import HeroContent from './HeroContent';
 import HeroIllustration from './HeroIllustration';
 
@@ -11,16 +11,19 @@ const BLUE_SOFT = 'rgba(37, 99, 235,';
 const Hero = () => {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const [enableParallax, setEnableParallax] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 90, damping: 20, mass: 0.4 });
+  const smoothY = useSpring(mouseY, { stiffness: 90, damping: 20, mass: 0.4 });
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 60]);
-  const visualOpacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 1, reduceMotion ? 1 : 0.72]);
   const gridOpacity = useTransform(scrollYProgress, [0, 1], [0.22, 0.08]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 40]);
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -36,59 +39,63 @@ const Hero = () => {
     const el = sectionRef.current;
     if (!el) return;
 
-    let raf = 0;
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setPointer({ x: px, y: py }));
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      mouseX.set(nx);
+      mouseY.set(ny);
     };
     const onLeave = () => {
-      cancelAnimationFrame(raf);
-      setPointer({ x: 0, y: 0 });
+      mouseX.set(0);
+      mouseY.set(0);
     };
 
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerleave', onLeave);
     return () => {
-      cancelAnimationFrame(raf);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerleave', onLeave);
     };
-  }, [enableParallax, reduceMotion]);
+  }, [enableParallax, reduceMotion, mouseX, mouseY]);
 
-  const px = enableParallax && !reduceMotion ? pointer.x : 0;
-  const py = enableParallax && !reduceMotion ? pointer.y : 0;
+  const tiltRotateY = useTransform(smoothX, [-1, 1], [-6, 6]);
+  const tiltRotateX = useTransform(smoothY, [-1, 1], [5, -5]);
+  const glowX = useTransform(smoothX, [-1, 1], [-120, 120]);
+  const glowY = useTransform(smoothY, [-1, 1], [-80, 80]);
 
   return (
     <section
       ref={sectionRef}
       className="relative isolate min-h-[100svh] overflow-hidden bg-[#09090B] text-white"
+      style={{ perspective: '1200px' }}
     >
       {/* Background: charcoal base, blue radial lighting, architectural grid, fine technical lines */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[#09090B]" />
 
-        {/* slow moving blue lighting */}
-        <motion.div
+        {/* blue lighting (static for performance) */}
+        <div
           className="absolute -left-[15%] -top-[20%] h-[70%] w-[65%] rounded-full blur-3xl"
-          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.22) 0%, ${BLUE_SOFT}0.08) 35%, rgba(37,99,235,0) 70%)` }}
-          animate={reduceMotion ? undefined : { x: [0, 28, -12, 0], y: [0, 18, 8, 0], scale: [1, 1.04, 0.99, 1] }}
-          transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.24) 0%, ${BLUE_SOFT}0.08) 35%, rgba(37,99,235,0) 70%)` }}
         />
-        <motion.div
+        <div
           className="absolute -right-[10%] top-[10%] h-[55%] w-[55%] rounded-full blur-3xl"
-          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.16) 0%, ${BLUE_SOFT}0.05) 40%, rgba(37,99,235,0) 72%)` }}
-          animate={reduceMotion ? undefined : { x: [0, -22, 14, 0], y: [0, 14, -18, 0], scale: [1, 0.98, 1.03, 1] }}
-          transition={{ duration: 30, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.18) 0%, ${BLUE_SOFT}0.05) 40%, rgba(37,99,235,0) 72%)` }}
         />
-        <motion.div
+        <div
           className="absolute bottom-[-25%] left-[25%] h-[50%] w-[50%] rounded-full blur-3xl"
-          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.12) 0%, rgba(37,99,235,0) 70%)` }}
-          animate={reduceMotion ? undefined : { y: [0, -18, 0], x: [0, 10, 0] }}
-          transition={{ duration: 34, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ background: `radial-gradient(circle, ${BLUE_SOFT}0.14) 0%, rgba(37,99,235,0) 70%)` }}
+        />
+
+        {/* mouse-reactive glow */}
+        <motion.div
+          className="absolute left-1/2 top-[35%] h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+          style={{
+            x: enableParallax ? glowX : 0,
+            y: enableParallax ? glowY : 0,
+            background: 'radial-gradient(circle, rgba(37,99,235,0.20) 0%, rgba(37,99,235,0.07) 35%, rgba(37,99,235,0) 70%)',
+          }}
         />
 
         {/* architectural grid */}
@@ -121,6 +128,34 @@ const Hero = () => {
           <line x1="58%" y1="62%" x2="92%" y2="62%" stroke="url(#hero-line)" strokeWidth="1" />
         </svg>
 
+        {/* floating particles / network nodes */}
+        <div className="absolute inset-0">
+          {[
+            { left: '10%', top: '20%', size: 4, d: 7, delay: 0 },
+            { left: '80%', top: '16%', size: 5, d: 8, delay: 1 },
+            { left: '70%', top: '68%', size: 3, d: 6.5, delay: 0.6 },
+            { left: '22%', top: '76%', size: 4, d: 7.5, delay: 1.4 },
+            { left: '88%', top: '52%', size: 4, d: 8.5, delay: 1.8 },
+            { left: '56%', top: '84%', size: 3, d: 7, delay: 1.1 },
+          ].map((p, i) => (
+            <motion.span
+              key={i}
+              className="absolute rounded-full bg-blue-400/80 shadow-[0_0_12px_rgba(37,99,235,0.55)]"
+              style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
+              animate={reduceMotion ? undefined : { y: [0, -10, 0], opacity: [0.25, 0.85, 0.25] }}
+              transition={{ duration: p.d, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+            />
+          ))}
+          <svg className="absolute inset-0 h-full w-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+            <line x1="10%" y1="20%" x2="22%" y2="76%" stroke="rgba(37,99,235,0.2)" strokeWidth="1" />
+            <line x1="10%" y1="20%" x2="80%" y2="16%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
+            <line x1="80%" y1="16%" x2="88%" y2="52%" stroke="rgba(37,99,235,0.18)" strokeWidth="1" />
+            <line x1="88%" y1="52%" x2="70%" y2="68%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
+            <line x1="70%" y1="68%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
+            <line x1="22%" y1="76%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
+          </svg>
+        </div>
+
         {/* subtle vignette / depth */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_35%_30%,rgba(255,255,255,0.04),transparent_55%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#09090B]/10 to-[#09090B]" />
@@ -131,10 +166,10 @@ const Hero = () => {
           <HeroContent />
 
           <motion.div
-            style={reduceMotion ? undefined : { y: visualY, opacity: visualOpacity }}
+            style={reduceMotion || !enableParallax ? { y: visualY } : { y: visualY, rotateX: tiltRotateX, rotateY: tiltRotateY, transformStyle: 'preserve-3d' }}
             className="relative lg:pl-2"
           >
-            <HeroIllustration parallaxX={px * 10} parallaxY={py * 8} />
+            <HeroIllustration />
           </motion.div>
         </div>
       </div>

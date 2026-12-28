@@ -120,8 +120,6 @@ function WebsitesVisual() {
               src="/images/projects/real-estate-theme.webp"
               alt="Actual business website project screenshot (Weblign portfolio)"
               fill
-              loading="lazy"
-              priority
               sizes="(max-width: 1024px) 100vw, 560px"
               className="object-cover object-top"
             />
@@ -361,7 +359,7 @@ function PhoneShell({ children, title }: { children: React.ReactNode; title: str
   );
 }
 
-function MobileVisual() {
+﻿function MobileVisual() {
   const reduce = useReducedMotion();
   const phoneAnim = (delay: number) =>
     reduce
@@ -371,86 +369,40 @@ function MobileVisual() {
           transition: { duration: 5.5, delay, repeat: Infinity, ease: 'easeInOut' as const },
         };
 
+  const screens = [
+    { title: 'Mobile App', src: '/images/hero/mobile-app-1.jpg', alt: 'Mobile application interface preview' },
+    { title: 'Business App', src: '/images/hero/mobile-app-2.jpg', alt: 'Mobile business application preview' },
+    { title: 'User Experience', src: '/images/hero/mobile-app-3.jpg', alt: 'Mobile user experience preview' },
+  ];
+
   return (
     <div className="relative flex h-full min-h-[360px] items-end justify-center gap-3 sm:gap-4 lg:min-h-[460px]">
       <motion.div {...phoneAnim(0.1)} className="w-[30%] max-w-[150px] opacity-90">
-        <PhoneShell title="Home">
-          <div className="space-y-2">
-            <div className="rounded-xl bg-gradient-to-br from-blue-500/30 to-blue-400/20 p-2.5">
-              <p className="text-[10px] text-blue-100">Welcome back</p>
-              <p className="mt-1 text-xs font-semibold text-white">Your dashboard</p>
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              {['Projects', 'Messages', 'Tasks', 'Insights'].map((x) => (
-                <div key={x} className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
-                  <div className="h-5 w-5 rounded-md bg-blue-400/20" />
-                  <p className="mt-1.5 text-[10px] text-zinc-300">{x}</p>
-                </div>
-              ))}
-            </div>
-            <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
-              <p className="text-[10px] text-zinc-400">Today</p>
-              <div className="mt-1.5 h-1.5 w-full rounded bg-white/10"><div className="h-1.5 w-2/3 rounded bg-gradient-to-r from-blue-400 to-blue-300" /></div>
-            </div>
+        <PhoneShell title={screens[0].title}>
+          <div className="relative h-full w-full overflow-hidden rounded-lg">
+            <Image src={screens[0].src} alt={screens[0].alt} fill loading="lazy" sizes="150px" className="object-cover" />
           </div>
         </PhoneShell>
       </motion.div>
 
       <motion.div {...phoneAnim(0)} className="z-10 w-[34%] max-w-[170px]">
-        <PhoneShell title="Activity">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] font-medium text-zinc-200">Recent activity</p>
-              <span className="rounded-full bg-blue-400/15 px-1.5 py-0.5 text-[9px] text-blue-200">Live</span>
-            </div>
-            {[
-              ['Order confirmed', '2m ago', 'bg-emerald-400'],
-              ['New message', '12m ago', 'bg-blue-400'],
-              ['Task completed', '1h ago', 'bg-blue-400'],
-              ['Status updated', '3h ago', 'bg-blue-400'],
-            ].map(([t, m, c]) => (
-              <div key={t} className="flex items-start gap-2 rounded-lg border border-white/10 bg-white/[0.03] p-2">
-                <span className={`mt-1 h-1.5 w-1.5 rounded-full ${c}`} />
-                <div>
-                  <p className="text-[10px] text-zinc-200">{t}</p>
-                  <p className="text-[9px] text-zinc-500">{m}</p>
-                </div>
-              </div>
-            ))}
+        <PhoneShell title={screens[1].title}>
+          <div className="relative h-full w-full overflow-hidden rounded-lg">
+            <Image src={screens[1].src} alt={screens[1].alt} fill loading="lazy" sizes="170px" className="object-cover" />
           </div>
         </PhoneShell>
       </motion.div>
 
       <motion.div {...phoneAnim(0.25)} className="w-[30%] max-w-[150px] opacity-90">
-        <PhoneShell title="Profile">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-2">
-              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-400/50 to-blue-400/40" />
-              <div>
-                <p className="text-[10px] font-medium text-zinc-100">Alex Morgan</p>
-                <p className="text-[9px] text-zinc-500">Premium member</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2">
-              <p className="text-[10px] text-zinc-400">Preferences</p>
-              <div className="mt-2 space-y-1.5">
-                {['Notifications', 'Security', 'Payments'].map((x, i) => (
-                  <div key={x} className="flex items-center justify-between text-[10px] text-zinc-300">
-                    <span>{x}</span>
-                    <span className={`h-3.5 w-6 rounded-full ${i < 2 ? 'bg-blue-400/30' : 'bg-white/10'}`} />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded-xl bg-gradient-to-r from-blue-500/25 to-blue-400/20 p-2 text-center text-[10px] font-medium text-white">
-              Continue
-            </div>
+        <PhoneShell title={screens[2].title}>
+          <div className="relative h-full w-full overflow-hidden rounded-lg">
+            <Image src={screens[2].src} alt={screens[2].alt} fill loading="lazy" sizes="150px" className="object-cover" />
           </div>
         </PhoneShell>
       </motion.div>
 
       <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-[#0D1528]/90 px-3 py-1 text-[10px] text-zinc-400 backdrop-blur">
-        Illustrative mobile UI demo (not a delivered client project)
+        Mobile interface preview visuals
       </div>
     </div>
   );

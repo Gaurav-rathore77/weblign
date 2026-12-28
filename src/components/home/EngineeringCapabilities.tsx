@@ -1,5 +1,6 @@
-'use client';
+﻿'use client';
 
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   HiOutlineCubeTransparent,
@@ -18,48 +19,56 @@ const capabilities = [
     description:
       'Turn ideas into reliable digital products with clear planning, scalable architecture, and features built around real business workflows.',
     icon: HiOutlineCubeTransparent,
+    image: '/images/capabilities/product-engineering.jpg',
   },
   {
     title: 'UI/UX Design',
     description:
       'Create intuitive, conversion-focused interfaces that help users understand quickly, navigate confidently, and complete key actions.',
     icon: HiOutlinePaintBrush,
+    image: '/images/capabilities/ui-ux-design.jpg',
   },
   {
     title: 'Full-Stack Development',
     description:
       'Deliver cohesive web experiences from frontend to backend, so your product looks polished, performs well, and works as one system.',
     icon: HiOutlineCodeBracketSquare,
+    image: '/images/capabilities/full-stack-development.jpg',
   },
   {
     title: 'API Development & Integrations',
     description:
       'Connect your website, apps, CRM, payments, and third-party tools so data flows smoothly and manual handoffs are reduced.',
     icon: HiOutlineArrowsRightLeft,
+    image: '/images/capabilities/api-integrations.jpg',
   },
   {
     title: 'Database Architecture',
     description:
       'Structure and manage business data for accuracy, speed, and growth—making reporting, operations, and future features easier to support.',
     icon: HiOutlineCircleStack,
+    image: '/images/capabilities/database-architecture.jpg',
   },
   {
     title: 'Cloud Deployment',
     description:
       'Launch products on dependable cloud infrastructure with practical deployment workflows that support stability, security, and scale.',
     icon: HiOutlineCloudArrowUp,
+    image: '/images/capabilities/cloud-deployment.jpg',
   },
   {
     title: 'Business Automation',
     description:
       'Automate repetitive tasks and process steps to save time, improve consistency, and help teams focus on higher-value work.',
     icon: HiOutlineBolt,
+    image: '/images/capabilities/business-automation.jpg',
   },
   {
     title: 'Performance Optimization',
     description:
       'Improve loading speed, responsiveness, and technical efficiency so customers get a smoother experience across devices.',
     icon: HiOutlineRocketLaunch,
+    image: '/images/capabilities/performance-optimization.jpg',
   },
 ];
 
@@ -101,8 +110,22 @@ const EngineeringCapabilities = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: index * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.86),rgba(11,16,32,0.94))] p-5 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/25 hover:shadow-[0_24px_60px_-30px_rgba(37,99,235,0.35)] sm:p-6"
+                className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.86),rgba(11,16,32,0.94))] shadow-[0_18px_50px_-30px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/25 hover:shadow-[0_24px_60px_-30px_rgba(37,99,235,0.35)]"
               >
+                <div className="relative h-44 w-full overflow-hidden">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0b1020] via-[#0b1020]/25 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#070A12]/35 to-transparent" />
+                  <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/40 text-blue-200 backdrop-blur-sm">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                </div>
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -111,11 +134,8 @@ const EngineeringCapabilities = () => {
                       'radial-gradient(420px circle at 15% 0%, rgba(37,99,235,0.14), transparent 45%), radial-gradient(360px circle at 100% 100%, rgba(59,130,246,0.1), transparent 45%)',
                   }}
                 />
-                <div className="relative z-10">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-blue-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-semibold tracking-tight text-white">{item.title}</h3>
+                <div className="relative z-10 p-5 sm:p-6">
+                  <h3 className="text-lg font-semibold tracking-tight text-white">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-zinc-300">{item.description}</p>
                 </div>
               </motion.article>
