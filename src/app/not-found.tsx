@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import {
   HiOutlineArrowLongRight,
   HiOutlineChatBubbleLeftRight,
@@ -59,7 +59,7 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg ">
-          The link may be outdated or the page may have moved. You can head back home, explore our services, or reach out directly — we&apos;re here to help.
+          The link may be outdated or the page may have moved. You can head back home, explore our services, or reach out directly â€” we&apos;re here to help.
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -74,7 +74,7 @@ export default function NotFound() {
             href="/contact"
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-zinc-200 bg-white/80 px-7 py-3.5 text-sm font-semibold text-zinc-800 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary      sm:w-auto"
           >
-            Discuss Your Project
+            Get Free Consultation
             <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a

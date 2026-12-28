@@ -1,31 +1,28 @@
-interface Stat {
-  value: string;
-  suffix?: string;
-  label: string;
-}
+import { visibleHeroStats } from '@/data/stats';
 
-const stats: Stat[] = [
-  { value: '50', suffix: '+', label: 'Projects Completed' },
-  { value: '44', suffix: '+', label: 'Happy Clients' },
-  { value: '5', suffix: '+', label: 'Years Experience' },
-  { value: '24/7', label: 'Support' },
-];
-
+/** Compact trust strip shown directly under the homepage hero CTAs. */
 const HeroStats = () => {
+  if (visibleHeroStats.length === 0) return null;
+
   return (
-    <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
-      {stats.map((stat) => (
-        <div key={stat.label} className="group">
-          <div className="text-3xl font-bold tracking-tight text-zinc-900 transition-colors duration-300 group-hover:text-primary md:text-4xl">
-            {stat.value}
-            {stat.suffix}
-          </div>
-          <div className="mt-1 text-sm text-zinc-500 transition-colors duration-300 group-hover:text-zinc-700  ">
-            {stat.label}
-          </div>
+    <dl className="flex flex-wrap items-baseline gap-x-7 gap-y-3 sm:gap-x-10">
+      {visibleHeroStats.map((stat) => (
+        <div key={stat.id} className="flex items-baseline gap-2">
+          <dt className="sr-only">
+            {stat.id === 'location' ? 'Location' : stat.label}
+          </dt>
+          <dd className="flex items-baseline gap-1.5 sm:gap-2">
+            <span className="text-base font-semibold text-white sm:text-lg">
+              {stat.value}
+              {stat.suffix}
+            </span>
+            {stat.label ? (
+              <span className="text-xs text-zinc-400 sm:text-sm">{stat.label}</span>
+            ) : null}
+          </dd>
         </div>
       ))}
-    </div>
+    </dl>
   );
 };
 

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -102,7 +102,7 @@ const PortfolioModal = ({ project, onClose }: PortfolioModalProps) => {
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover object-top"
-              priority
+              loading="lazy"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
@@ -175,7 +175,7 @@ const PortfolioModal = ({ project, onClose }: PortfolioModalProps) => {
               href={`/contact?plan=${encodeURIComponent(project.title)}`}
               className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-sm font-semibold text-zinc-700 transition-all duration-300 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary   "
             >
-              Discuss Your Project
+              Get Free Consultation
             </Link>
             <a
               href={getWhatsAppUrlFor('consultation', project.title)}

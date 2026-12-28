@@ -165,7 +165,7 @@ export default function BlogGrid({ posts = [] }: { posts?: BlogPost[] }) {
                   src={featured.image.url}
                   alt={featured.title}
                   fill
-                  priority
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                 />

@@ -57,10 +57,7 @@ fbq('track', 'PageView');
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090B' },
-  ],
+  themeColor: [{ media: '(prefers-color-scheme: light)', color: '#ffffff' }],
 };
 
 export const metadata: Metadata = {
@@ -107,20 +104,9 @@ export const metadata: Metadata = {
       'Premium websites, custom software, mobile applications, and intelligent business systems built for ambitious businesses.',
     creator: '@weblign',
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  alternates: {
-    canonical: siteUrl,
-  },
+  // No site-wide robots or canonical here: 404/error and admin routes must not
+  // inherit an index directive or the homepage canonical. Every public page
+  // declares its own canonical; index/follow is the default for those pages.
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     title: siteName,

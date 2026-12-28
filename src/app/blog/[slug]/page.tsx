@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import {
   HiOutlineArrowLeft,
   HiOutlineArrowLongRight,
@@ -11,7 +11,7 @@ import {
 } from 'react-icons/hi2';
 import { FaLinkedinIn, FaWhatsapp, FaXTwitter, FaFacebookF, FaLink } from 'react-icons/fa6';
 import { getBlogPost, getBlogPosts } from '@/lib/site-content';
-import { blogHref, hasDisplayAuthor, normalizeBlogPost } from '@/components/blog-page/blogData';
+import { blogCanonicalPath, blogHref, hasDisplayAuthor, normalizeBlogPost } from '@/components/blog-page/blogData';
 import { siteUrl } from '@/constants';
 
 export const dynamic = 'force-dynamic';
@@ -84,10 +84,12 @@ function fallbackContent(excerpt: string, category: string): string {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const postRaw = await getBlogPost(slug);
-  if (!postRaw) return { title: 'Blog post not found' };
+  if (!postRaw) {
+    return { title: 'Blog post not found', robots: { index: false, follow: false } };
+  }
   const post = normalizeBlogPost(postRaw);
 
-  const canonical = `${siteUrl}/blog/${blogHref(post).split('/').pop()}`;
+  const canonical = `${siteUrl}${blogCanonicalPath(post)}`;
   const imageUrl = post.image?.url
     ? post.image.url.startsWith('http')
       ? post.image.url
@@ -119,6 +121,12 @@ export default async function BlogPostPage({ params }: PageProps) {
   const postRaw = await getBlogPost(slug);
   if (!postRaw) notFound();
   const post = normalizeBlogPost(postRaw);
+  const canonicalPath = blogCanonicalPath(post);
+
+  // Consolidate alternate slugs / numeric ids onto the single canonical URL.
+  if (slug.toLowerCase() !== canonicalPath.slice('/blog/'.length).toLowerCase()) {
+    permanentRedirect(canonicalPath);
+  }
 
   const allPosts = (await getBlogPosts()).map(normalizeBlogPost);
   const currentIndex = allPosts.findIndex((p) => p.id === post.id || blogHref(p) === blogHref(post));
@@ -133,7 +141,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const showToc = toc.length >= 3 || (content.length > 1800 && toc.length >= 2);
   const showAuthor = hasDisplayAuthor(post.author);
 
-  const canonical = `${siteUrl}/blog/${blogHref(post).split('/').pop()}`;
+  const canonical = `${siteUrl}${canonicalPath}`;
   const imageUrl = post.image?.url
     ? post.image.url.startsWith('http')
       ? post.image.url
@@ -161,6 +169,14 @@ export default async function BlogPostPage({ params }: PageProps) {
     publisher: { '@id': `${siteUrl}/#organization` },
     ...(imageUrl ? { image: [imageUrl] } : {}),
     articleSection: post.category,
+    // Breadcrumb: Home > Blog > {post.title}
+    ...(post.title ? {
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
+      ],
+    } : {}),
   };
 
   return (

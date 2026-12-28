@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState, type ElementType, type FormEvent } from 'react';
 import {
@@ -297,7 +297,7 @@ const ContactForm = ({ contact }: { contact: SiteSettings['contact'] }) => {
                   disabled={loading}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {loading ? 'Sending inquiry…' : 'Discuss Your Project'}
+                  {loading ? 'Sending inquiryâ€¦' : 'Get Free Consultation'}
                   <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 

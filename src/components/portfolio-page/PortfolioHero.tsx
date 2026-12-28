@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { HiOutlineAdjustmentsHorizontal, HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
 import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 
@@ -35,7 +35,7 @@ const PortfolioHero = () => {
 
           <p className="mt-5 text-base leading-relaxed text-zinc-600 sm:text-lg ">
             Explore actual project work with screenshots, technologies, challenges,
-            solutions, and key features—presented transparently using existing
+            solutions, and key featuresâ€”presented transparently using existing
             project information.
           </p>
 
@@ -44,7 +44,7 @@ const PortfolioHero = () => {
               href="/contact"
               className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Discuss Your Project
+              Get Free Consultation
             </Link>
             <a
               href={getWhatsAppUrlFor('consultation')}

@@ -1,13 +1,16 @@
 'use client';
 
+import { Fragment } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import HeroButtons from './HeroButtons';
+import HeroStats from './HeroStats';
+import { heroContent } from '@/data/hero';
 
 const BLUE = '#2563EB';
 
-const headline = 'We Build Digital Experiences That Move Businesses Forward.';
+const { headline, subheading, accentWords } = heroContent;
 const words = headline.split(' ');
-const accentWords = new Set(['Digital', 'Experiences', 'Move', 'Forward.']);
+const accentSet = new Set(accentWords.map((word) => word.replace(/[.,]/g, '')));
 
 const HeroContent = () => {
   const reduceMotion = useReducedMotion();
@@ -28,10 +31,13 @@ const HeroContent = () => {
         Digital Engineering Studio
       </motion.p>
 
-      <h1 className="mt-5 max-w-[14ch] text-balance text-[2.6rem] font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:max-w-[13ch] sm:text-5xl md:text-6xl xl:text-[4.35rem]">
-        <span className="sr-only">{headline}</span>
+      {/*
+        The words stay as real, space-separated text nodes in the DOM so screen
+        readers and crawlers see the normal headline. Only opacity/transform are
+        animated, and reduced-motion users get the static text immediately.
+      */}
+      <h1 className="mt-5 max-w-[19ch] text-balance text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.04em] text-white sm:max-w-[21ch] sm:text-5xl md:text-6xl xl:text-[4.1rem]">
         <motion.span
-          aria-hidden="true"
           className="inline"
           initial="hidden"
           animate="visible"
@@ -39,20 +45,19 @@ const HeroContent = () => {
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: reduceMotion ? 0 : 0.04,
+                staggerChildren: reduceMotion ? 0 : 0.035,
                 delayChildren: reduceMotion ? 0 : 0.12,
               },
             },
           }}
         >
-          {words.map((word, i) => {
-            const clean = word.replace(/[.,]/g, '');
-            const accent = accentWords.has(word) || accentWords.has(clean);
-            return (
+          {words.map((word, index) => (
+            <Fragment key={`${word}-${index}`}>
               <motion.span
-                key={`${word}-${i}`}
-                className="mr-[0.28em] inline-block"
-                style={accent ? { color: BLUE } : { color: '#FFFFFF' }}
+                className="inline-block"
+                style={{
+                  color: accentSet.has(word.replace(/[.,]/g, '')) ? BLUE : '#FFFFFF',
+                }}
                 variants={{
                   hidden: { opacity: 0, y: '0.55em', filter: 'blur(8px)' },
                   visible: {
@@ -65,8 +70,9 @@ const HeroContent = () => {
               >
                 {word}
               </motion.span>
-            );
-          })}
+              {index < words.length - 1 ? ' ' : null}
+            </Fragment>
+          ))}
         </motion.span>
       </h1>
 
@@ -74,9 +80,9 @@ const HeroContent = () => {
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.46, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
+        className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg sm:leading-relaxed"
       >
-        From high-performance websites to intelligent business systems, we design and engineer digital solutions that help ambitious businesses grow.
+        {subheading}
       </motion.p>
 
       <div className="mt-8 w-full sm:mt-9 sm:w-auto">
@@ -87,16 +93,9 @@ const HeroContent = () => {
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.78, ease: [0.22, 1, 0.36, 1] }}
-        className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-5 text-xs text-zinc-400 sm:text-sm"
+        className="mt-7 w-full border-t border-white/10 pt-5"
       >
-        <span className="inline-flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: BLUE }} aria-hidden="true" />
-          Websites, platforms & business systems
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" aria-hidden="true" />
-          Engineered for clarity, performance & growth
-        </span>
+        <HeroStats />
       </motion.div>
     </div>
   );

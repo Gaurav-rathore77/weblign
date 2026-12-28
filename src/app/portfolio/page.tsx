@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HiOutlineArrowLongRight, HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
 import PortfolioHero from '@/components/portfolio-page/PortfolioHero';
@@ -29,6 +29,13 @@ export const metadata: Metadata = {
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Portfolio' }],
   },
   alternates: { canonical: `${siteUrl}/portfolio` },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Weblign Portfolio & Case Studies',
+    description:
+      'Actual project work with screenshots, technologies, challenges, solutions, and key features.',
+    images: ['/opengraph-image'],
+  },
 };
 
 export const dynamic = 'force-dynamic';
@@ -83,7 +90,7 @@ export default async function PortfolioPage() {
                 data-track-location="portfolio_page"
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-sm font-semibold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Discuss Your Project
+                Get Free Consultation
                 <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a

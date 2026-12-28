@@ -3,6 +3,13 @@ import ServicesHero from '@/components/services-page/ServicesHero';
 import ServicesGrid from '@/components/services-page/ServicesGrid';
 import ServicesProcess from '@/components/services-page/ServicesProcess';
 import ServicesCTA from '@/components/services-page/ServicesCTA';
+import {
+  ClientLogos,
+  ReviewBadges,
+  ReviewJsonLd,
+  StatsStrip,
+  TestimonialsSection,
+} from '@/components/social-proof';
 import { serviceDetails } from '@/components/services-page/servicesData';
 import { getServices } from '@/lib/site-content';
 import { siteUrl } from '@/constants';
@@ -31,6 +38,13 @@ export const metadata: Metadata = {
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Services' }],
   },
   alternates: { canonical: `${siteUrl}/services` },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Digital Services by Weblign',
+    description:
+      'From strategy and design to development and growth — end-to-end digital solutions that drive real results.',
+    images: ['/opengraph-image'],
+  },
 };
 
 export const dynamic = 'force-dynamic';
@@ -55,6 +69,11 @@ export default async function ServicesPage() {
     <>
       <ServicesHero />
       <ServicesGrid serviceDetails={mergedServiceDetails} />
+      <StatsStrip />
+      <TestimonialsSection />
+      <ClientLogos />
+      <ReviewBadges />
+      <ReviewJsonLd />
       <ServicesProcess />
       <ServicesCTA />
     </>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -117,7 +117,7 @@ const challenges = [
   {
     title: 'Repetitive tasks',
     description:
-      'Routine actions that could be automated consume valuable time and limit your team’s focus on higher-value work.',
+      'Routine actions that could be automated consume valuable time and limit your teamâ€™s focus on higher-value work.',
   },
   {
     title: 'Lack of business insights',
@@ -223,7 +223,7 @@ const transformSteps = [
     title: 'Strategy',
     icon: HiOutlineLightBulb,
     description:
-      'We shape the right solution approach, scope, and priorities—aligning technology choices with practical business outcomes.',
+      'We shape the right solution approach, scope, and prioritiesâ€”aligning technology choices with practical business outcomes.',
   },
   {
     step: '03',
@@ -340,7 +340,7 @@ export default function SolutionsPage({ projects }: { projects: Project[] }) {
     ...featuredProjects.map((p) => ({
       kind: 'project' as const,
       title: p.title,
-      subtitle: p.category ? `${p.category} — real project screenshot` : 'Real project screenshot',
+      subtitle: p.category ? `${p.category} â€” real project screenshot` : 'Real project screenshot',
       image: p.image,
       href: p.demoUrl || '/portfolio',
       external: Boolean(p.demoUrl),
@@ -411,14 +411,14 @@ export default function SolutionsPage({ projects }: { projects: Project[] }) {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Discuss Your Project
+                Get Free Consultation
                 <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <a
-                href="#business-challenges"
+                href="/portfolio"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                Explore Solutions
+                View Our Work
               </a>
             </motion.div>
 
@@ -511,7 +511,7 @@ export default function SolutionsPage({ projects }: { projects: Project[] }) {
           <SectionIntro
             eyebrow="Solutions by business need"
             title="Practical systems for real requirements"
-            description="Every solution is shaped around your goals, users, and workflows—so technology supports the way your business actually operates."
+            description="Every solution is shaped around your goals, users, and workflowsâ€”so technology supports the way your business actually operates."
             align="center"
           />
           <motion.div
@@ -629,7 +629,7 @@ export default function SolutionsPage({ projects }: { projects: Project[] }) {
             viewport={{ once: true, amount: 0.3 }}
             className="mx-auto mt-8 max-w-3xl text-center text-sm text-zinc-600 sm:text-base"
           >
-            <span className="font-medium text-zinc-900">Problem → Strategy → Engineering → Launch</span> — a structured approach focused on clarity, quality, and business value.
+            <span className="font-medium text-zinc-900">Problem â†’ Strategy â†’ Engineering â†’ Launch</span> â€” a structured approach focused on clarity, quality, and business value.
           </motion.p>
         </div>
       </section>
@@ -764,13 +764,13 @@ export default function SolutionsPage({ projects }: { projects: Project[] }) {
             </div>
             <div className="relative">
               <p className="inline-flex rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-                Let’s solve the right problem
+                Letâ€™s solve the right problem
               </p>
               <h2 className="mx-auto mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl">
-                Let’s Find the Right Solution for Your Business.
+                Letâ€™s Find the Right Solution for Your Business.
               </h2>
               <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-                Share your challenge, goals, or idea—and we’ll help you identify the most practical digital solution to move forward.
+                Share your challenge, goals, or ideaâ€”and weâ€™ll help you identify the most practical digital solution to move forward.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link

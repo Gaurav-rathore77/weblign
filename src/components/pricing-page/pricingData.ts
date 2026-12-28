@@ -1,4 +1,4 @@
-export interface PricingPackage {
+﻿export interface PricingPackage {
   id: string;
   name: string;
   price: number;
@@ -49,7 +49,7 @@ export const pricingPackages: PricingPackage[] = [
       'Content writing, advanced integrations, and ongoing maintenance are not included unless scoped separately',
       'Revisions are handled within the agreed project scope (not unlimited)',
     ],
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
   },
   {
     id: 'business',
@@ -60,7 +60,7 @@ export const pricingPackages: PricingPackage[] = [
     idealFor:
       'Growing businesses that need a multi-page website to present services clearly, build trust, and capture more qualified inquiries.',
     deliverables: [
-      'Multi-page business website (typically 5–7 pages, based on scope)',
+      'Multi-page business website (typically 5â€“7 pages, based on scope)',
       'Service-focused page structure and conversion-oriented CTAs',
       'Responsive UI implementation across key devices',
       'Contact form, social links, and map/location integration (as applicable)',
@@ -82,7 +82,7 @@ export const pricingPackages: PricingPackage[] = [
       'Revisions are provided within the agreed scope and feedback rounds (not unlimited)',
     ],
     popular: true,
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
   },
   {
     id: 'premium',
@@ -114,7 +114,7 @@ export const pricingPackages: PricingPackage[] = [
       'Delivery timeline depends on scope, content readiness, integrations, and feedback cycles',
       'Revisions are limited to the agreed scope and approval stages (not unlimited)',
     ],
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
   },
 ];
 
@@ -136,15 +136,15 @@ export const customSolutions = {
     'Integration planning with your existing tools (where feasible)',
   ],
   note: 'Final pricing and timeline depend on scope, complexity, integrations, and content/data readiness.',
-  cta: 'Get a Custom Quote',
+  cta: 'Get Free Consultation',
 };
 
 export const comparisonRows: ComparisonRow[] = [
   {
     label: 'Starting price',
-    starter: '₹9,999+',
-    business: '₹19,999+',
-    premium: '₹34,999+',
+    starter: 'â‚¹9,999+',
+    business: 'â‚¹19,999+',
+    premium: 'â‚¹34,999+',
   },
   {
     label: 'Ideal for',
@@ -155,7 +155,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     label: 'Website scope',
     starter: 'Single-page / compact scope',
-    business: 'Multi-page (typically 5–7, scope-based)',
+    business: 'Multi-page (typically 5â€“7, scope-based)',
     premium: 'Advanced multi-section/site scope',
   },
   {

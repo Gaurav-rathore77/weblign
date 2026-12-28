@@ -142,8 +142,8 @@ export const defaultSiteSettings: SiteSettings = {
     titleLine2Accent: 'Grow Your Business',
     description:
       'We craft beautiful, high-performance digital products that drive real results. From web applications to complete digital ecosystems, we transform your vision into reality.',
-    primaryCta: 'Get Started',
-    secondaryCta: 'View Portfolio',
+    primaryCta: 'Get Free Consultation',
+    secondaryCta: 'View Our Work',
   },
   contact: {
     email: 'info.weblign@gmail.com',

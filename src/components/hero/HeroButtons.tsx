@@ -39,7 +39,7 @@ const HeroButtons = () => {
             e.currentTarget.style.backgroundColor = BLUE;
           }}
         >
-          <span className="relative z-10">Start a Project</span>
+          <span className="relative z-10">Get Free Consultation</span>
           <HiOutlineArrowRight
             className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
             aria-hidden="true"
@@ -57,7 +57,7 @@ const HeroButtons = () => {
           prefetch={false}
           className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-zinc-100 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] sm:w-auto"
         >
-          Explore Our Work
+          View Our Work
         </Link>,
       )}
     </div>

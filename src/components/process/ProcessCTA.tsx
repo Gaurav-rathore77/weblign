@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
 import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 
@@ -21,7 +21,7 @@ const ProcessCTA = () => {
 
       <div className="relative flex flex-col items-center gap-6 text-center sm:gap-8">
         <h3 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl ">
-          Ready to Discuss Your Project?
+          Ready to get started?
         </h3>
 
         <p className="max-w-lg text-base leading-relaxed text-zinc-500 ">
@@ -53,7 +53,7 @@ const ProcessCTA = () => {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-7 py-3 text-sm font-semibold text-zinc-700 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary      "
           >
-            Get a Custom Quote
+            Get Free Consultation
           </Link>
 
           <a

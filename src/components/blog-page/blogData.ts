@@ -33,6 +33,16 @@ export function blogHref(post: BlogPost): string {
   return post.href && post.href !== '#' ? post.href : `/blog/${blogSlug(post)}`;
 }
 
+/**
+ * Canonical internal /blog/<slug> path shared by article metadata, the article
+ * JSON-LD and the sitemap. CMS entries can carry both a slug and a different
+ * href, so deriving the path from href keeps every indexable URL consistent.
+ */
+export function blogCanonicalPath(post: BlogPost): string {
+  const match = blogHref(post).match(/^\/blog\/([^/?#]+)/);
+  return match ? `/blog/${match[1]}` : `/blog/${blogSlug(post)}`;
+}
+
 export const BLOG_CATEGORIES = [
   'All',
   'Web Development',

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+﻿import Image from 'next/image';
 import Link from 'next/link';
 import { HiOutlineArrowLongRight, HiOutlineChatBubbleLeftRight, HiOutlineCheck } from 'react-icons/hi2';
 import { getFeaturedProject } from '@/lib/site-content';
@@ -6,7 +6,7 @@ import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 
 const FeaturedCaseStudy = async () => {
   const p = await getFeaturedProject();
-  const shortTitle = p.title.split('—')[0].trim();
+  const shortTitle = p.title.split('â€”')[0].trim();
   const features = p.features?.length
     ? p.features.slice(0, 4)
     : [
@@ -104,7 +104,7 @@ const FeaturedCaseStudy = async () => {
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Discuss Your Project
+            Get Free Consultation
           </Link>
           <a
             href={getWhatsAppUrlFor('consultation', p.title)}

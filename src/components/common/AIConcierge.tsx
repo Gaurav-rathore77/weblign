@@ -169,7 +169,7 @@ export default function AIConcierge({
       <button
         type="button"
         onClick={() => setOpenState((current) => !current)}
-        aria-label={open ? 'Close Weblign guide' : 'Open Weblign guide'}
+        aria-label={open ? 'Close Ask Weblign' : 'Ask Weblign'}
         className="fixed right-4 z-[69] inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 text-sm font-semibold text-white shadow-xl shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-6"
         style={{ bottom: buttonBottom }}
       >

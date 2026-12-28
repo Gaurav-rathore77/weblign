@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { HiCheck, HiOutlineChatBubbleLeftRight, HiOutlineSparkles } from 'react-icons/hi2';
 import Reveal from '@/components/common/Reveal';
 import { getWhatsAppUrlFor } from '@/lib/whatsapp';
@@ -6,7 +6,7 @@ import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 const packages = [
   {
     name: 'STARTER',
-    price: '₹9,999+',
+    price: 'â‚¹9,999+',
     subtitle: 'For businesses that need a professional online presence.',
     highlights: [
       'Single-page/compact website scope',
@@ -14,25 +14,25 @@ const packages = [
       'Basic on-page SEO foundations',
       '7 days post-launch support (minor fixes)',
     ],
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
     popular: false,
   },
   {
     name: 'BUSINESS',
-    price: '₹19,999+',
+    price: 'â‚¹19,999+',
     subtitle: 'For growing businesses that need a complete website and stronger business presence.',
     highlights: [
-      'Multi-page website (typically 5–7 pages)',
+      'Multi-page website (typically 5â€“7 pages)',
       'Service-focused structure and CTAs',
       'Social/map integration where relevant',
       '30 days post-launch support (minor fixes)',
     ],
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
     popular: true,
   },
   {
     name: 'PREMIUM',
-    price: '₹34,999+',
+    price: 'â‚¹34,999+',
     subtitle: 'For businesses requiring advanced functionality, enhanced performance and scalability.',
     highlights: [
       'Advanced scope with performance focus',
@@ -40,7 +40,7 @@ const packages = [
       'Advanced on-page SEO implementation',
       'Priority post-launch support window',
     ],
-    cta: 'Discuss This Package',
+    cta: 'Get Free Consultation',
     popular: false,
   },
 ];
@@ -56,7 +56,7 @@ const PricingPreview = () => {
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600 ">
             Choose a package that fits your current needs. Final pricing depends on
-            scope and requirements—no hidden costs, no unlimited-revision promises.
+            scope and requirementsâ€”no hidden costs, no unlimited-revision promises.
           </p>
         </Reveal>
 
@@ -153,7 +153,7 @@ const PricingPreview = () => {
                   data-track-location="home_pricing_preview"
                   className="inline-flex w-full items-center justify-center rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary   "
                 >
-                  Get a Custom Quote
+                  Get Free Consultation
                 </Link>
                 <a
                   href={getWhatsAppUrlFor('custom')}
@@ -178,7 +178,7 @@ const PricingPreview = () => {
               Not sure which package fits your business? Let&apos;s discuss your requirements.
             </p>
             <Link href="/pricing" prefetch={false} className="text-sm font-semibold text-primary hover:text-primary-dark">
-              View full package comparison →
+              View full package comparison â†’
             </Link>
           </div>
         </Reveal>

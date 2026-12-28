@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { HiOutlineArrowLongRight, HiOutlineChatBubbleLeftRight } from 'react-icons/hi2';
 import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 
@@ -15,7 +15,7 @@ const PricingCTA = () => {
           Need help choosing the right package?
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 ">
-          Share your goals, required features, and timeline. We’ll recommend the
+          Share your goals, required features, and timeline. Weâ€™ll recommend the
           best-fit package or prepare a custom quote with transparent scope and pricing.
         </p>
         <p className="mt-3 text-sm font-medium text-primary">
@@ -26,7 +26,7 @@ const PricingCTA = () => {
             href="/contact?plan=Pricing%20Consultation"
             className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            Discuss Your Project
+            Get Free Consultation
             <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a

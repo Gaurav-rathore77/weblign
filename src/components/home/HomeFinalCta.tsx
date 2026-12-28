@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -61,7 +61,7 @@ const HomeFinalCta = () => {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="relative inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200"
           >
-            Let’s build together
+            Letâ€™s build together
           </motion.p>
 
           <motion.h2
@@ -84,7 +84,7 @@ const HomeFinalCta = () => {
             transition={{ duration: 0.55, delay: 0.18 }}
             className="relative mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
-            Tell us about your idea, challenge, or growth goal — and we&apos;ll help you shape the right digital solution.
+            Tell us about your idea, challenge, or growth goal â€” and we&apos;ll help you shape the right digital solution.
           </motion.p>
 
           <motion.div
@@ -102,7 +102,7 @@ const HomeFinalCta = () => {
               data-track-location="home_final_cta"
               className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_18px_40px_-18px_rgba(255,255,255,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-18px_rgba(255,255,255,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
             >
-              Discuss Your Project
+              Get Free Consultation
               <HiOutlineArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
             <a

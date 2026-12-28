@@ -30,13 +30,13 @@ const ServicesCTA = () => (
             href="/contact"
             className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-primary no-underline shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Discuss Your Project
+            Get Free Consultation
           </Link>
           <Link
-            href="/contact"
+            href="/portfolio"
             className="inline-flex items-center justify-center rounded-full border border-white/30 px-7 py-3 text-sm font-semibold text-white no-underline shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            Get Free Consultation
+            View Our Work
           </Link>
           <a
             href={getWhatsAppUrlFor('consultation')}

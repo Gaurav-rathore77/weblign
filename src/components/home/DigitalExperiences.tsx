@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,7 +40,7 @@ const tabs: Omit<TabContent, 'visual'>[] = [
     label: 'E-commerce',
     heading: 'E-commerce experiences built for discovery and confident purchases',
     description:
-      'Storefront interfaces that make products easy to browse, evaluate, and buy—supported by management views that keep operations organized.',
+      'Storefront interfaces that make products easy to browse, evaluate, and buyâ€”supported by management views that keep operations organized.',
     features: [
       'Product listing and discovery-focused storefront layouts',
       'Product detail views with clear purchase actions',
@@ -120,6 +120,8 @@ function WebsitesVisual() {
               src="/images/projects/real-estate-theme.webp"
               alt="Actual business website project screenshot (Weblign portfolio)"
               fill
+              loading="lazy"
+              priority
               sizes="(max-width: 1024px) 100vw, 560px"
               className="object-cover object-top"
             />
@@ -145,6 +147,7 @@ function WebsitesVisual() {
                 src="/images/projects/anita-printers.webp"
                 alt="Actual project screenshot shown in mobile preview"
                 fill
+                loading="lazy"
                 sizes="150px"
                 className="object-cover object-top"
               />
@@ -179,6 +182,7 @@ function EcommerceVisual() {
               src="/images/projects/theprint.webp"
               alt="Actual e-commerce/catalog-style project screenshot (Weblign portfolio)"
               fill
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 420px"
               className="object-cover object-top"
             />
@@ -313,6 +317,7 @@ function CrmVisual() {
                 src="/images/projects/icfei-dashboard.webp"
                 alt="Actual dashboard project screenshot (Weblign portfolio)"
                 fill
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 360px"
                 className="object-cover object-top"
               />
@@ -488,7 +493,7 @@ const DigitalExperiences = () => {
             Not Just Ideas. Real Digital Experiences.
           </h2>
           <p className="mt-4 text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg">
-            Explore the types of digital products Weblign can engineer—from customer-facing experiences to operational systems.
+            Explore the types of digital products Weblign can engineerâ€”from customer-facing experiences to operational systems.
           </p>
         </motion.div>
 
@@ -563,7 +568,7 @@ const DigitalExperiences = () => {
                     prefetch={false}
                     className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-semibold text-zinc-100 transition-colors hover:border-white/25 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
-                    Discuss your project
+                    Get Free Consultation
                   </Link>
                 </div>
               </div>

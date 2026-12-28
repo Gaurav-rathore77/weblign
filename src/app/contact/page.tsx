@@ -29,6 +29,12 @@ export const metadata: Metadata = {
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Contact Weblign' }],
   },
   alternates: { canonical: `${siteUrl}/contact` },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Contact Weblign — Let's Build Something Great",
+    description: 'Have a project in mind? Fill out the form and we\'ll get back to you within 24 hours.',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Contact Weblign' }],
+  },
 };
 
 export const dynamic = 'force-dynamic';

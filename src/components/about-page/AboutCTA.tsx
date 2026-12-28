@@ -8,7 +8,7 @@ const AboutCTA = () => {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl rounded-3xl border border-zinc-200 bg-zinc-50/60 p-8 text-center sm:p-12  ">
           <h2 className="text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl ">
-            Ready to discuss your project?
+            Ready to get started?
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-600 ">
             Share your goals and requirements, and we’ll help you understand the
@@ -20,7 +20,7 @@ const AboutCTA = () => {
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              Discuss Your Project
+              Get Free Consultation
               <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <a
@@ -36,7 +36,7 @@ const AboutCTA = () => {
               href="/portfolio"
               className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white px-7 py-3 text-sm font-semibold text-zinc-800 transition-all hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary    "
             >
-              View our work
+              View Our Work
             </Link>
           </div>
         </div>

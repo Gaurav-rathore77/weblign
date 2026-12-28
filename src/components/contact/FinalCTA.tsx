@@ -34,16 +34,16 @@ const FinalCTA = () => {
             href="/contact"
             className="btn-shine group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-primary to-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            <span className="relative z-10">Discuss Your Project</span>
+            <span className="relative z-10">Get Free Consultation</span>
             <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1" aria-hidden="true" />
             <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full" />
           </Link>
 
           <Link
-            href="/contact"
+            href="/portfolio"
             className="group/btn2 relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-zinc-200 bg-white px-7 py-3 text-sm font-semibold text-zinc-700 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary      "
           >
-            <span className="relative z-10">Get Free Consultation</span>
+            <span className="relative z-10">View Our Work</span>
             <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary/5 to-transparent transition-transform duration-700 group-hover/btn2:translate-x-full" />
           </Link>
 

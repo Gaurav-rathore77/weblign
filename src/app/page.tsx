@@ -13,6 +13,13 @@ import HomeProcess from '@/components/home/HomeProcess';
 import PricingPreview from '@/components/home/PricingPreview';
 import HomeFaq from '@/components/home/HomeFaq';
 import HomeFinalCta from '@/components/home/HomeFinalCta';
+import {
+  ClientLogos,
+  ReviewBadges,
+  ReviewJsonLd,
+  StatsStrip,
+  TestimonialsSection,
+} from '@/components/social-proof';
 import { getProjects } from '@/lib/site-content';
 import { siteUrl, siteName } from '@/constants';
 
@@ -98,6 +105,11 @@ export default async function Home() {
       <EngineeringCapabilities />
       <TechnologyEcosystem />
       <FeaturedWork projects={projects} />
+      <StatsStrip />
+      <TestimonialsSection />
+      <ClientLogos />
+      <ReviewBadges />
+      <ReviewJsonLd />
       <IndustriesWeHelp />
       <WhyWeblign />
       <HomeProcess />

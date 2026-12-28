@@ -1,4 +1,4 @@
-import {
+﻿import {
   HiOutlineRocketLaunch,
   HiOutlineBriefcase,
   HiOutlineBuildingOffice2,
@@ -37,7 +37,7 @@ export const plans: PricingPlan[] = [
       'Performance Optimized',
       '7 Days Support',
     ],
-    cta: 'Get Started',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -48,7 +48,7 @@ export const plans: PricingPlan[] = [
     price: 19999,
     popular: true,
     features: [
-      '5–7 Pages',
+      '5â€“7 Pages',
       'Responsive Design',
       'Contact Form',
       'Basic SEO',
@@ -56,7 +56,7 @@ export const plans: PricingPlan[] = [
       'Google Maps Integration',
       '30 Days Support',
     ],
-    cta: 'Get Started',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -73,7 +73,7 @@ export const plans: PricingPlan[] = [
       'Performance Optimization',
       'Priority Support',
     ],
-    cta: 'Learn More',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -91,7 +91,7 @@ export const plans: PricingPlan[] = [
       'Admin Panel',
       '3 Months Support',
     ],
-    cta: 'Get Quote',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -109,7 +109,7 @@ export const plans: PricingPlan[] = [
       'API Integration Ready',
       '3 Months Support',
     ],
-    cta: 'Get Quote',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -127,7 +127,7 @@ export const plans: PricingPlan[] = [
       'Integration Ready',
       '1 Month Support',
     ],
-    cta: 'Get Quote',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -146,7 +146,7 @@ export const plans: PricingPlan[] = [
       'Security & Backups',
       '30 Days Support',
     ],
-    cta: 'Contact Sales',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -165,7 +165,7 @@ export const plans: PricingPlan[] = [
       'Priority Support & SLA',
       'Custom Training',
     ],
-    cta: 'Contact Sales',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -183,7 +183,7 @@ export const plans: PricingPlan[] = [
       'Analytics & Conversation Logs',
       '1 Month Support',
     ],
-    cta: 'Get Quote',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
   {
@@ -201,7 +201,7 @@ export const plans: PricingPlan[] = [
       'Automation Dashboards',
       '1 Month Support',
     ],
-    cta: 'Get Quote',
+    cta: 'Get Free Consultation',
     ctaHref: '/contact',
   },
 ];
@@ -237,7 +237,7 @@ export const guarantees: GuaranteeItem[] = [
   {
     icon: 'HiOutlineShieldCheck',
     title: '30-Day Satisfaction Guarantee',
-    description: 'Not happy? We\'ll refund your first month — no questions asked.',
+    description: 'Not happy? We\'ll refund your first month â€” no questions asked.',
   },
   {
     icon: 'HiOutlineLockClosed',

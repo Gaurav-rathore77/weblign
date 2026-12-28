@@ -18,6 +18,13 @@ import {
 import Reveal from '@/components/common/Reveal';
 import { serviceIcons } from '@/components/services/Icons';
 import { getServiceDetail, getServiceDetails } from '@/lib/site-content';
+import {
+  ClientLogos,
+  ReviewBadges,
+  ReviewJsonLd,
+  StatsStrip,
+  TestimonialsSection,
+} from '@/components/social-proof';
 import { siteUrl } from '@/constants';
 import { getWhatsAppUrlFor, type WhatsAppIntent } from '@/lib/whatsapp';
 
@@ -40,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const image = service.visuals?.[0]?.src || '/opengraph-image';
 
   return {
-    title: `${service.title} Services`,
+    title: service.title,
     description: service.description,
     alternates: { canonical },
     openGraph: {
@@ -439,6 +446,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
           </section>
         ) : null}
+
+        <StatsStrip />
+        <TestimonialsSection />
+        <ClientLogos />
+        <ReviewBadges />
+        <ReviewJsonLd />
       </div>
     </div>
   );
