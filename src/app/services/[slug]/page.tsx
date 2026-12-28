@@ -45,22 +45,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const canonical = `${siteUrl}${serviceHref(service.id)}`;
   const image = service.visuals?.[0]?.src || '/opengraph-image';
+  const metaTitle = `${service.title} | Weblign`;
+  const metaDescription = service.description.length > 155
+    ? `${service.description.slice(0, 152).trimEnd()}...`
+    : service.description;
 
   return {
-    title: service.title,
-    description: service.description,
+    title: { absolute: metaTitle },
+    description: metaDescription,
     alternates: { canonical },
     openGraph: {
-      title: `${service.heroHeadline} | Weblign`,
-      description: service.description,
+      title: metaTitle,
+      description: metaDescription,
       url: canonical,
       type: 'website',
       images: [{ url: image, width: 1200, height: 630, alt: service.visuals?.[0]?.alt || service.title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${service.heroHeadline} | Weblign`,
-      description: service.description,
+      title: metaTitle,
+      description: metaDescription,
       images: [image],
     },
   };
@@ -114,8 +118,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const waHref = getWhatsAppUrlFor(getServiceWhatsAppIntent(service.id), service.title);
   const waConsultHref = getWhatsAppUrlFor(getServiceWhatsAppIntent(service.id), service.title);
 
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.description,
+    url: `${siteUrl}${serviceHref(service.id)}`,
+    provider: { '@id': `${siteUrl}/#organization` },
+    areaServed: ['Noida', 'Delhi NCR', 'India'],
+    serviceType: service.title,
+  };
+
   return (
     <div className="bg-white ">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-zinc-100 bg-gradient-to-b from-zinc-50/70 via-white to-white py-12 sm:py-16    ">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">

@@ -42,7 +42,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
       {item.photo ? (
         <Image
           src={item.photo}
-          alt=""
+          alt={`Photo of ${item.name}`}
           width={48}
           height={48}
           className="h-12 w-12 rounded-full object-cover"

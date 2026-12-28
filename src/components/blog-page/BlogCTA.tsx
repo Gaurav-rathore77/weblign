@@ -28,6 +28,12 @@ const BlogCTA = () => {
             Contact Weblign
             <HiOutlineArrowLongRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <Link
+            href="/services"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition-all duration-300 hover:-translate-y-0.5 hover:bg-zinc-50"
+          >
+            Explore Services
+          </Link>
           <a
             href={getWhatsAppUrlFor('consultation')}
             target="_blank"

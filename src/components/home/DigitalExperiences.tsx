@@ -118,7 +118,7 @@ function WebsitesVisual() {
           <div className="relative aspect-[16/10]">
             <Image
               src="/images/projects/real-estate-theme.webp"
-              alt="Actual business website project screenshot (Weblign portfolio)"
+              alt="Real estate business website project screenshot from Weblign portfolio"
               fill
               sizes="(max-width: 1024px) 100vw, 560px"
               className="object-cover object-top"
@@ -143,7 +143,7 @@ function WebsitesVisual() {
             <div className="relative aspect-[9/19]">
               <Image
                 src="/images/projects/anita-printers.webp"
-                alt="Actual project screenshot shown in mobile preview"
+                alt="Anita Printers website screenshot shown in a mobile preview"
                 fill
                 loading="lazy"
                 sizes="150px"
@@ -178,7 +178,7 @@ function EcommerceVisual() {
           <div className="relative aspect-[16/11]">
             <Image
               src="/images/projects/theprint.webp"
-              alt="Actual e-commerce/catalog-style project screenshot (Weblign portfolio)"
+              alt="E-commerce catalog website project screenshot from Weblign portfolio"
               fill
               loading="lazy"
               sizes="(max-width: 1024px) 100vw, 420px"
@@ -313,7 +313,7 @@ function CrmVisual() {
             <div className="relative aspect-[16/10]">
               <Image
                 src="/images/projects/icfei-dashboard.webp"
-                alt="Actual dashboard project screenshot (Weblign portfolio)"
+                alt="ICFEI CRM dashboard project screenshot from Weblign portfolio"
                 fill
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 360px"

@@ -71,7 +71,7 @@ function PostCard({ post }: { post: BlogPost }) {
           {post.image?.url ? (
             <Image
               src={post.image.url}
-              alt=""
+              alt={`Cover image for ${post.title}`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               loading="lazy"
@@ -163,7 +163,7 @@ export default function BlogGrid({ posts = [] }: { posts?: BlogPost[] }) {
               {featured.image?.url ? (
                 <Image
                   src={featured.image.url}
-                  alt={featured.title}
+                  alt={`Cover image for ${featured.title}`}
                   fill
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 60vw"
