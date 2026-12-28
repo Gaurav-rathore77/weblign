@@ -11,19 +11,20 @@ import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'Portfolio & Case Studies',
+  title: { absolute: 'Portfolio & Case Studies | Weblign' },
   description:
-    "Explore Weblign's project portfolio and case studies with actual screenshots, technologies used, challenges, solutions, and key features.",
+    'See Weblign project work with real screenshots, technologies, challenges, solutions, and key features across websites, dashboards, and digital products.',
   keywords: [
     'Web Development Portfolio',
     'Project Case Studies',
     'Weblign Projects',
+    'Website Design Portfolio India',
     'Custom Software Examples',
   ],
   openGraph: {
-    title: 'Weblign Portfolio & Case Studies',
+    title: 'Portfolio & Case Studies | Weblign',
     description:
-      'Actual project work with screenshots, technologies, challenges, solutions, and key features.',
+      'Real project work with screenshots, technologies, challenges, solutions, and key features.',
     type: 'website',
     url: `${siteUrl}/portfolio`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Portfolio' }],
@@ -31,9 +32,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/portfolio` },
   twitter: {
     card: 'summary_large_image',
-    title: 'Weblign Portfolio & Case Studies',
+    title: 'Portfolio & Case Studies | Weblign',
     description:
-      'Actual project work with screenshots, technologies, challenges, solutions, and key features.',
+      'Real project work with screenshots, technologies, challenges, solutions, and key features.',
     images: ['/opengraph-image'],
   },
 };

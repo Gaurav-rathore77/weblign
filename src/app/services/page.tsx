@@ -15,9 +15,9 @@ import { getServices } from '@/lib/site-content';
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'Our Services',
+  title: { absolute: 'Web Development & Software Services | Weblign' },
   description:
-    "Explore Weblign's full range of digital services — web development, mobile apps, UI/UX design, e-commerce, cloud solutions, and AI automation.",
+    'Explore Weblign services including web development, UI/UX design, e-commerce, CRM dashboards, mobile apps, cloud solutions, and AI automation.',
   keywords: [
     'Web Development Services',
     'Mobile App Development',
@@ -25,14 +25,13 @@ export const metadata: Metadata = {
     'AI Automation Services',
     'E-commerce Development',
     'Custom Software Development',
+    'CRM Dashboard Development',
     'Digital Agency Services India',
-    'Next.js Development Company',
-    'React Native Development',
   ],
   openGraph: {
-    title: 'Digital Services by Weblign',
+    title: 'Web Development & Software Services | Weblign',
     description:
-      'From strategy and design to development and growth — end-to-end digital solutions that drive real results.',
+      'End-to-end digital services from strategy and design to development, automation, and growth.',
     type: 'website',
     url: `${siteUrl}/services`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Services' }],
@@ -40,9 +39,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/services` },
   twitter: {
     card: 'summary_large_image',
-    title: 'Digital Services by Weblign',
+    title: 'Web Development & Software Services | Weblign',
     description:
-      'From strategy and design to development and growth — end-to-end digital solutions that drive real results.',
+      'End-to-end digital services from strategy and design to development, automation, and growth.',
     images: ['/opengraph-image'],
   },
 };

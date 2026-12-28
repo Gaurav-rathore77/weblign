@@ -6,9 +6,9 @@ import { getBlogPosts } from '@/lib/site-content';
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'Blog',
+  title: { absolute: 'Web Development & Business Growth Blog | Weblign' },
   description:
-    "Explore Weblign insights on web development, technology, AI and automation, e-commerce, software systems, and business growth.",
+    'Read Weblign insights on web development, AI and automation, e-commerce, software systems, and practical digital strategies for business growth.',
   keywords: [
     'Web Development Blog',
     'Technology Insights',
@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     'Software and CRM Articles',
   ],
   openGraph: {
-    title: 'Weblign Blog — Insights, Ideas & Digital Innovation',
+    title: 'Web Development & Business Growth Blog | Weblign',
     description:
-      'Practical perspectives on web development, technology, AI, e-commerce, software, and business growth from Weblign.',
+      'Practical insights on web development, AI, e-commerce, software systems, and business growth.',
     type: 'website',
     url: `${siteUrl}/blog`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Blog' }],
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/blog` },
   twitter: {
     card: 'summary_large_image',
-    title: 'Weblign Blog — Insights, Ideas & Digital Innovation',
+    title: 'Web Development & Business Growth Blog | Weblign',
     description:
-      'Practical perspectives on web development, technology, AI, e-commerce, software, and business growth from Weblign.',
+      'Practical insights on web development, AI, e-commerce, software systems, and business growth.',
     images: ['/opengraph-image'],
   },
 };

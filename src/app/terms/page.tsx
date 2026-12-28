@@ -4,26 +4,18 @@ import { siteUrl } from '@/constants';
 import { UPDATED, termsSections } from './content';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
+  title: { absolute: 'Terms of Service | Weblign' },
   description:
-    'The terms that govern work with Weblign — scope, proposals, payment, intellectual property, revisions, warranties and liability.',
-  keywords: [
-    'Terms of Service',
-    'Service Agreement',
-    'Weblign Terms',
-    'Contract Terms',
-    'Freelance Agreement India',
-  ],
+    'Review the terms governing Weblign services, including scope, proposals, payments, intellectual property, revisions, and liability.',
+  keywords: ['Terms of Service', 'Weblign Terms', 'Service Agreement', 'Project Terms'],
   alternates: { canonical: `${siteUrl}/terms` },
   openGraph: {
-    title: 'Terms of Service — Weblign',
+    title: 'Terms of Service | Weblign',
     description:
-      'The terms that govern work with Weblign — scope, payment, IP, warranties and liability.',
+      'The terms governing Weblign services, scope, payments, IP, revisions, and liability.',
     type: 'article',
     url: `${siteUrl}/terms`,
-    images: [
-      { url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Terms of Service' },
-    ],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Terms of Service' }],
   },
 };
 

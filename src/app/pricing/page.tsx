@@ -7,9 +7,9 @@ import Reveal from '@/components/common/Reveal';
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'Pricing',
+  title: { absolute: 'Website Pricing & Packages | Weblign' },
   description:
-    'Transparent starting packages for business websites and custom digital solutions. Compare Starter, Business, Premium, and custom options with clear scope and support details.',
+    'View Weblign website pricing packages with clear deliverables and scope. Compare Starter, Business, Premium, and custom solutions for your project.',
   keywords: [
     'Web Development Pricing',
     'Website Package Pricing India',
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     'E-commerce Development Cost',
   ],
   openGraph: {
-    title: 'Weblign Pricing — Clear Packages and Custom Solutions',
+    title: 'Website Pricing & Packages | Weblign',
     description:
-      'Starter, Business, and Premium website packages with transparent deliverables, limitations, and custom solution quotes.',
+      'Transparent Starter, Business, Premium, and custom website packages with clear scope and deliverables.',
     type: 'website',
     url: `${siteUrl}/pricing`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Pricing' }],
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/pricing` },
   twitter: {
     card: 'summary_large_image',
-    title: 'Weblign Pricing — Clear Packages and Custom Solutions',
+    title: 'Website Pricing & Packages | Weblign',
     description:
-      'Starter, Business, and Premium website packages with transparent deliverables, limitations, and custom solution quotes.',
+      'Transparent Starter, Business, Premium, and custom website packages with clear scope and deliverables.',
     images: ['/opengraph-image'],
   },
 };

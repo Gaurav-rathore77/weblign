@@ -27,21 +27,19 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteName} - Digital Products for Growing Businesses`,
-    template: `%s | ${siteName}`,
+    absolute: 'Web Development Company in Noida, Delhi NCR | Weblign',
   },
   description:
-    'Websites, custom dashboards, CRM systems, mobile applications and business automation — built to help your business grow.',
+    'Weblign builds websites, CRM systems, e-commerce stores, mobile apps, and business automation solutions for growing businesses in Noida, Delhi NCR, and across India.',
   keywords: [
-    'Web Development',
-    'Mobile App Development',
-    'Custom Dashboards',
-    'CRM Systems',
+    'Web Development Company Noida',
+    'Web Design Company Delhi NCR',
+    'Custom Software Development India',
+    'CRM Development',
     'Business Automation',
     'E-commerce Development',
-    'Custom Software Development',
+    'Mobile App Development',
     'Digital Agency India',
-    'Next.js Development',
   ],
   authors: [{ name: 'Weblign' }],
   creator: 'Weblign',
@@ -56,23 +54,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName,
-    title: 'Weblign - Digital Products for Growing Businesses',
+    title: 'Web Development Company in Noida, Delhi NCR | Weblign',
     description:
-      'Websites, custom dashboards, CRM systems, mobile applications and business automation — built to help your business grow.',
+      'Websites, CRM systems, e-commerce, mobile apps, and business automation built for growing businesses in Noida, Delhi NCR, and across India.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Weblign - Digital Agency',
+        alt: 'Weblign - Web Development Company in Noida',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Weblign - Digital Products for Growing Businesses',
+    title: 'Web Development Company in Noida, Delhi NCR | Weblign',
     description:
-      'Websites, custom dashboards, CRM systems, mobile applications and business automation — built to help your business grow.',
+      'Websites, CRM systems, e-commerce, mobile apps, and business automation built for growing businesses in Noida, Delhi NCR, and across India.',
     creator: '@weblign',
     images: ['/opengraph-image'],
   },

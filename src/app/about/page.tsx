@@ -14,20 +14,20 @@ import {
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'About Weblign',
+  title: { absolute: 'About Weblign | Web Development Company in Noida' },
   description:
-    'Learn what Weblign does, the types of businesses we help, our development approach, and how we deliver practical digital solutions with transparency.',
+    'Learn about Weblign, a Noida-based web development company building websites, web apps, and custom software with a clear process and practical business focus.',
   keywords: [
     'About Weblign',
     'Web Development Company Noida',
     'Custom Software Development',
     'Business Website Development',
-    'How We Work',
+    'Weblign Team',
   ],
   openGraph: {
-    title: 'About Weblign — Practical Digital Solutions for Businesses',
+    title: 'About Weblign | Web Development Company in Noida',
     description:
-      'What we do, who we help, our development approach, and a transparent process for building websites, apps, and custom software.',
+      'Learn about Weblign, our process, and how we build practical websites, apps, and custom software for growing businesses.',
     type: 'website',
     url: `${siteUrl}/about`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'About Weblign' }],
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/about` },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Weblign — Practical Digital Solutions for Businesses',
+    title: 'About Weblign | Web Development Company in Noida',
     description:
-      'What we do, who we help, our development approach, and a transparent process for building websites, apps, and custom software.',
+      'Learn about Weblign, our process, and how we build practical websites, apps, and custom software for growing businesses.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'About Weblign' }],
   },
 };

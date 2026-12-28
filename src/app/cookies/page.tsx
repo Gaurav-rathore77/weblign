@@ -4,25 +4,18 @@ import { siteUrl } from '@/constants';
 import { UPDATED, cookieSections } from './content';
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy',
+  title: { absolute: 'Cookie Policy | Weblign' },
   description:
-    'Which cookies Weblign sets, what each one does, how long it lasts, and how to block or delete them in your browser.',
-  keywords: [
-    'Cookie Policy',
-    'Weblign Cookies',
-    'How We Use Cookies',
-    'Browser Cookie Settings',
-  ],
+    'Learn which cookies Weblign uses, why they are used, and how you can manage or disable cookies in your browser settings.',
+  keywords: ['Cookie Policy', 'Weblign Cookies', 'Browser Cookie Settings', 'Website Cookies'],
   alternates: { canonical: `${siteUrl}/cookies` },
   openGraph: {
-    title: 'Cookie Policy — Weblign',
+    title: 'Cookie Policy | Weblign',
     description:
-      'Which cookies Weblign sets, what each one does, and how to control them.',
+      'Which cookies Weblign uses and how to control them in your browser.',
     type: 'article',
     url: `${siteUrl}/cookies`,
-    images: [
-      { url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Cookie Policy' },
-    ],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Cookie Policy' }],
   },
 };
 

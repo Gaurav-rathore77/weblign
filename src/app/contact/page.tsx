@@ -7,23 +7,20 @@ import { getSiteSettings } from '@/lib/site-content';
 import { siteUrl } from '@/constants';
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
+  title: { absolute: 'Contact Weblign | Get a Free Consultation' },
   description:
-    "Get in touch with Weblign. Have a project, partnership, or question? Reach out and we'll respond within 24 hours.",
+    'Contact Weblign to discuss your website, app, CRM, or custom software project. Share your requirements and get a clear next step within 24 hours.',
   keywords: [
     'Contact Weblign',
     'Web Development Inquiry',
     'Project Consultation',
-    'Digital Agency Contact',
-    'Hire Web Developers',
-    'Hire Mobile App Developers',
-    'UI/UX Design Services Quote',
-    'Custom Software Project',
+    'Hire Web Developers India',
+    'Custom Software Consultation',
   ],
   openGraph: {
-    title: "Contact Weblign — Let's Build Something Great",
+    title: 'Contact Weblign | Get a Free Consultation',
     description:
-      'Have a project in mind? Fill out the form and we\'ll get back to you within 24 hours.',
+      'Have a project in mind? Share your requirements and get a clear next step from the Weblign team.',
     type: 'website',
     url: `${siteUrl}/contact`,
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Contact Weblign' }],
@@ -31,8 +28,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteUrl}/contact` },
   twitter: {
     card: 'summary_large_image',
-    title: "Contact Weblign — Let's Build Something Great",
-    description: 'Have a project in mind? Fill out the form and we\'ll get back to you within 24 hours.',
+    title: 'Contact Weblign | Get a Free Consultation',
+    description: 'Share your project requirements and get a clear next step from the Weblign team.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Contact Weblign' }],
   },
 };

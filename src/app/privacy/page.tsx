@@ -4,26 +4,18 @@ import { siteUrl } from '@/constants';
 import { UPDATED, privacySections } from './content';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: { absolute: 'Privacy Policy | Weblign' },
   description:
-    'How Weblign collects, uses, stores and protects your personal information. Plain-language answers on data we collect, cookies, third-party sharing and your rights.',
-  keywords: [
-    'Privacy Policy',
-    'Weblign Data Protection',
-    'How We Handle Your Data',
-    'GDPR Information',
-    'Website Privacy',
-  ],
+    'Read how Weblign collects, uses, and protects personal information when you visit our website or contact us about a project.',
+  keywords: ['Privacy Policy', 'Weblign Privacy', 'Data Protection', 'Website Privacy'],
   alternates: { canonical: `${siteUrl}/privacy` },
   openGraph: {
-    title: 'Privacy Policy — Weblign',
+    title: 'Privacy Policy | Weblign',
     description:
-      'How Weblign collects, uses, stores and protects your personal information.',
+      'How Weblign collects, uses, and protects personal information.',
     type: 'article',
     url: `${siteUrl}/privacy`,
-    images: [
-      { url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Privacy Policy' },
-    ],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Weblign Privacy Policy' }],
   },
 };
 
