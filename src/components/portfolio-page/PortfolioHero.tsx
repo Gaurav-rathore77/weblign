@@ -35,7 +35,7 @@ const PortfolioHero = () => {
 
           <p className="mt-5 text-base leading-relaxed text-zinc-600 sm:text-lg ">
             Explore actual project work with screenshots, technologies, challenges,
-            solutions, and key featuresâ€”presented transparently using existing
+            solutions, and key features—presented transparently using existing
             project information.
           </p>
 

@@ -162,7 +162,7 @@ const HeroIllustration = () => {
                 alt={project.imageAlt}
                 fill
                 priority={active === 0}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) min(100vw - 3rem, 38rem), (max-width: 1280px) 55vw, 700px"
                 className="object-cover object-top"
               />
             </motion.div>

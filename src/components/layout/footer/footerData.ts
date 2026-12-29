@@ -26,12 +26,12 @@ export interface SocialPlatform {
 }
 
 export const services: ServiceLink[] = [
-  { label: 'Website Development', href: '/#services' },
-  { label: 'E-commerce Development', href: '/#services' },
-  { label: 'CRM & Custom Dashboards', href: '/#services' },
-  { label: 'Mobile App Development', href: '/#services' },
-  { label: 'AI & Business Automation', href: '/#services' },
-  { label: 'Custom Software Development', href: '/#services' },
+  { label: 'Website Development', href: '/services/web-development' },
+  { label: 'E-commerce Development', href: '/services/ecommerce' },
+  { label: 'CRM & Custom Dashboards', href: '/services/crm-dashboards' },
+  { label: 'Mobile App Development', href: '/services/mobile-development' },
+  { label: 'AI & Business Automation', href: '/services/ai-automation' },
+  { label: 'Custom Software Development', href: '/services/custom-software' },
 ];
 
 export const companyLinks: CompanyLink[] = [
@@ -61,6 +61,5 @@ export const socialPlatforms: SocialPlatform[] = [
   { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595129480839', icon: 'facebook' },
   { label: 'X (Twitter)', href: 'https://x.com/Info_weblign', icon: 'x' },
   { label: 'YouTube', href: 'https://www.youtube.com/@Weblign-d7g', icon: 'youtube' },
-  { label: 'Reddit', href: 'https://www.reddit.com/user/Basic_Clothes_9772/', icon: 'reddit' },
   { label: 'WhatsApp', href: getWhatsAppUrlFor('consultation'), icon: 'whatsapp' },
 ];

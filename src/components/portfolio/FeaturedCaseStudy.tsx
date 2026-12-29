@@ -6,7 +6,7 @@ import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 
 const FeaturedCaseStudy = async () => {
   const p = await getFeaturedProject();
-  const shortTitle = p.title.split('â€”')[0].trim();
+  const shortTitle = p.title.split('—')[0].trim();
   const features = p.features?.length
     ? p.features.slice(0, 4)
     : [

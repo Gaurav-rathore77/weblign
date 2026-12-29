@@ -60,7 +60,7 @@ export const pricingPackages: PricingPackage[] = [
     idealFor:
       'Growing businesses that need a multi-page website to present services clearly, build trust, and capture more qualified inquiries.',
     deliverables: [
-      'Multi-page business website (typically 5â€“7 pages, based on scope)',
+      'Multi-page business website (typically 5–7 pages, based on scope)',
       'Service-focused page structure and conversion-oriented CTAs',
       'Responsive UI implementation across key devices',
       'Contact form, social links, and map/location integration (as applicable)',
@@ -142,9 +142,9 @@ export const customSolutions = {
 export const comparisonRows: ComparisonRow[] = [
   {
     label: 'Starting price',
-    starter: 'â‚¹9,999+',
-    business: 'â‚¹19,999+',
-    premium: 'â‚¹34,999+',
+    starter: '₹9,999+',
+    business: '₹19,999+',
+    premium: '₹34,999+',
   },
   {
     label: 'Ideal for',
@@ -155,7 +155,7 @@ export const comparisonRows: ComparisonRow[] = [
   {
     label: 'Website scope',
     starter: 'Single-page / compact scope',
-    business: 'Multi-page (typically 5â€“7, scope-based)',
+    business: 'Multi-page (typically 5–7, scope-based)',
     premium: 'Advanced multi-section/site scope',
   },
   {

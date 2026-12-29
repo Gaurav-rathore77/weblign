@@ -59,7 +59,7 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-zinc-600 sm:text-lg ">
-          The link may be outdated or the page may have moved. You can head back home, explore our services, or reach out directly â€” we&apos;re here to help.
+          The link may be outdated or the page may have moved. You can head back home, explore our services, or reach out directly — we&apos;re here to help.
         </p>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">

@@ -48,7 +48,7 @@ export const plans: PricingPlan[] = [
     price: 19999,
     popular: true,
     features: [
-      '5â€“7 Pages',
+      '5–7 Pages',
       'Responsive Design',
       'Contact Form',
       'Basic SEO',
@@ -237,7 +237,7 @@ export const guarantees: GuaranteeItem[] = [
   {
     icon: 'HiOutlineShieldCheck',
     title: '30-Day Satisfaction Guarantee',
-    description: 'Not happy? We\'ll refund your first month â€” no questions asked.',
+    description: 'Not happy? We\'ll refund your first month — no questions asked.',
   },
   {
     icon: 'HiOutlineLockClosed',

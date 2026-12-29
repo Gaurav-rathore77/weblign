@@ -15,7 +15,7 @@ const PricingCTA = () => {
           Need help choosing the right package?
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 ">
-          Share your goals, required features, and timeline. Weâ€™ll recommend the
+          Share your goals, required features, and timeline. We’ll recommend the
           best-fit package or prepare a custom quote with transparent scope and pricing.
         </p>
         <p className="mt-3 text-sm font-medium text-primary">

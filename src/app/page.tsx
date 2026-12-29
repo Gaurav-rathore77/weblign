@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
+import dynamic from 'next/dynamic';
 import Hero from '@/components/hero/Hero';
 import TrustValueStrip from '@/components/home/TrustValueStrip';
 import ProblemSolution from '@/components/home/ProblemSolution';
 import HomeServices from '@/components/home/HomeServices';
-import DigitalExperiences from '@/components/home/DigitalExperiences';
 import EngineeringCapabilities from '@/components/home/EngineeringCapabilities';
 import TechnologyEcosystem from '@/components/home/TechnologyEcosystem';
 import FeaturedWork from '@/components/home/FeaturedWork';
+
+const DigitalExperiences = dynamic(() => import('@/components/home/DigitalExperiences'));
 import IndustriesWeHelp from '@/components/home/IndustriesWeHelp';
 import WhyWeblign from '@/components/home/WhyWeblign';
 import HomeProcess from '@/components/home/HomeProcess';

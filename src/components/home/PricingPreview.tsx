@@ -6,7 +6,7 @@ import { getWhatsAppUrlFor } from '@/lib/whatsapp';
 const packages = [
   {
     name: 'STARTER',
-    price: 'â‚¹9,999+',
+    price: '₹9,999+',
     subtitle: 'For businesses that need a professional online presence.',
     highlights: [
       'Single-page/compact website scope',
@@ -19,10 +19,10 @@ const packages = [
   },
   {
     name: 'BUSINESS',
-    price: 'â‚¹19,999+',
+    price: '₹19,999+',
     subtitle: 'For growing businesses that need a complete website and stronger business presence.',
     highlights: [
-      'Multi-page website (typically 5â€“7 pages)',
+      'Multi-page website (typically 5–7 pages)',
       'Service-focused structure and CTAs',
       'Social/map integration where relevant',
       '30 days post-launch support (minor fixes)',
@@ -32,7 +32,7 @@ const packages = [
   },
   {
     name: 'PREMIUM',
-    price: 'â‚¹34,999+',
+    price: '₹34,999+',
     subtitle: 'For businesses requiring advanced functionality, enhanced performance and scalability.',
     highlights: [
       'Advanced scope with performance focus',
@@ -56,7 +56,7 @@ const PricingPreview = () => {
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600 ">
             Choose a package that fits your current needs. Final pricing depends on
-            scope and requirementsâ€”no hidden costs, no unlimited-revision promises.
+            scope and requirements—no hidden costs, no unlimited-revision promises.
           </p>
         </Reveal>
 

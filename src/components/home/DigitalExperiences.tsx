@@ -40,7 +40,7 @@ const tabs: Omit<TabContent, 'visual'>[] = [
     label: 'E-commerce',
     heading: 'E-commerce experiences built for discovery and confident purchases',
     description:
-      'Storefront interfaces that make products easy to browse, evaluate, and buyâ€”supported by management views that keep operations organized.',
+      'Storefront interfaces that make products easy to browse, evaluate, and buy—supported by management views that keep operations organized.',
     features: [
       'Product listing and discovery-focused storefront layouts',
       'Product detail views with clear purchase actions',
@@ -445,7 +445,7 @@ const DigitalExperiences = () => {
             Not Just Ideas. Real Digital Experiences.
           </h2>
           <p className="mt-4 text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg">
-            Explore the types of digital products Weblign can engineerâ€”from customer-facing experiences to operational systems.
+            Explore the types of digital products Weblign can engineer—from customer-facing experiences to operational systems.
           </p>
         </motion.div>
 

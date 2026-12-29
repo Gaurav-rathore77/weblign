@@ -61,7 +61,7 @@ const HomeFinalCta = () => {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="relative inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-blue-200"
           >
-            Letâ€™s build together
+            Let’s build together
           </motion.p>
 
           <motion.h2
@@ -84,7 +84,7 @@ const HomeFinalCta = () => {
             transition={{ duration: 0.55, delay: 0.18 }}
             className="relative mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg"
           >
-            Tell us about your idea, challenge, or growth goal â€” and we&apos;ll help you shape the right digital solution.
+            Tell us about your idea, challenge, or growth goal — and we&apos;ll help you shape the right digital solution.
           </motion.p>
 
           <motion.div
