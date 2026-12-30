@@ -1,24 +1,10 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 const PageTransition = ({ children }: { children: ReactNode }) => {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className="page-transition">{children}</div>;
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
+  // No entry animation: the previous opacity:0 fade wrapped the hero in SSR
+  // HTML, so the LCP text could not paint until hydration + animation ran.
+  // Rendering a plain visible wrapper keeps first paint (and LCP) immediate.
+  return <div>{children}</div>;
 };
 
 export default PageTransition;

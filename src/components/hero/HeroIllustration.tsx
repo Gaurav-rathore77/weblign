@@ -169,6 +169,7 @@ const HeroIllustration = () => {
                 fill
                 priority={active === 0}
                 fetchPriority={active === 0 ? 'high' : 'auto'}
+                quality={65}
                 sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) min(100vw - 3rem, 38rem), (max-width: 1280px) 55vw, 700px"
                 className="object-cover object-top"
               />
