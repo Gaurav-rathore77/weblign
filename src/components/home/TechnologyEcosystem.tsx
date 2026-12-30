@@ -1,7 +1,3 @@
-'use client';
-
-import { motion, useReducedMotion } from 'framer-motion';
-
 type Category = {
   name: string;
   items: string[];
@@ -58,8 +54,6 @@ function TechPill({ label }: { label: string }) {
 }
 
 const TechnologyEcosystem = () => {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section className="relative overflow-hidden bg-[#05070F] py-20 sm:py-24 lg:py-28">
       {/* background */}
@@ -80,13 +74,7 @@ const TechnologyEcosystem = () => {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto max-w-3xl text-center"
-        >
+        <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-300/90">Technology ecosystem</p>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.05]">
             Built With Modern Technologies.
@@ -94,7 +82,7 @@ const TechnologyEcosystem = () => {
           <p className="mt-4 text-pretty text-base leading-relaxed text-zinc-300 sm:text-lg">
             A practical, modern stack for building websites, applications, integrations, and scalable digital systems.
           </p>
-        </motion.div>
+        </div>
 
         {/* Desktop ecosystem diagram */}
         <div className="relative mt-12 hidden min-h-[620px] lg:mt-14 lg:block">
@@ -118,66 +106,33 @@ const TechnologyEcosystem = () => {
               'M 900 430 C 760 390, 710 360, 640 330',
               'M 940 350 C 800 340, 720 330, 650 320',
               'M 600 520 C 600 450, 600 400, 600 360',
-            ].map((d, i) => (
-              <motion.path
+            ].map((d) => (
+              <path
                 key={d}
                 d={d}
                 stroke="url(#lineGrad)"
                 strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeDasharray="6 8"
-                initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-                whileInView={{ pathLength: 1, opacity: 0.7 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.2, delay: 0.15 + i * 0.08, ease: 'easeInOut' }}
+                opacity="0.7"
               />
             ))}
             {/* subtle orbit rings */}
-            <motion.circle
-              cx="600"
-              cy="315"
-              r="150"
-              stroke="rgba(148,163,184,0.18)"
-              strokeWidth="1"
-              strokeDasharray="4 10"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            />
-            <motion.circle
-              cx="600"
-              cy="315"
-              r="235"
-              stroke="rgba(148,163,184,0.12)"
-              strokeWidth="1"
-              strokeDasharray="3 12"
-              initial={reduceMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            />
+            <circle cx="600" cy="315" r="150" stroke="rgba(148,163,184,0.18)" strokeWidth="1" strokeDasharray="4 10" />
+            <circle cx="600" cy="315" r="235" stroke="rgba(148,163,184,0.12)" strokeWidth="1" strokeDasharray="3 12" />
           </svg>
 
           {/* central identity */}
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute left-1/2 top-[45%] z-10 -translate-x-1/2 -translate-y-1/2"
-          >
+          <div className="absolute left-1/2 top-[45%] z-10 -translate-x-1/2 -translate-y-1/2">
             <div className="relative flex h-44 w-44 items-center justify-center rounded-full border border-white/10 bg-[radial-gradient(circle_at_30%_20%,rgba(37,99,235,0.35),rgba(11,16,32,0.95)_55%,rgba(7,10,18,1)_100%)] shadow-[0_0_0_1px_rgba(255,255,255,0.03)_inset,0_30px_80px_-30px_rgba(37,99,235,0.45)]">
-              <motion.div
+              <div
                 aria-hidden="true"
                 className="absolute inset-[-10px] rounded-full border border-blue-400/20"
-                animate={reduceMotion ? undefined : { rotate: 360 }}
-                transition={reduceMotion ? undefined : { duration: 24, repeat: Infinity, ease: 'linear' }}
                 style={{ borderStyle: 'dashed' }}
               />
-              <motion.div
+              <div
                 aria-hidden="true"
                 className="absolute inset-[-22px] rounded-full border border-blue-400/15"
-                animate={reduceMotion ? undefined : { rotate: -360 }}
-                transition={reduceMotion ? undefined : { duration: 34, repeat: Infinity, ease: 'linear' }}
               />
               <div className="text-center">
                 <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/40 to-blue-400/30 text-white">
@@ -187,23 +142,15 @@ const TechnologyEcosystem = () => {
                 <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-zinc-400">Digital Engineering</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* category nodes/cards */}
           {categories.map((cat, i) => (
-            <motion.div
+            <div
               key={cat.name}
-              initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.98 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
               className={`absolute w-[280px] ${cat.position}`}
             >
-              <motion.div
-                animate={reduceMotion ? undefined : { y: [0, i % 2 === 0 ? -4 : 4, 0] }}
-                transition={reduceMotion ? undefined : { duration: 6 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.88),rgba(11,16,32,0.96))] p-4 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm"
-              >
+              <div className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.88),rgba(11,16,32,0.96))] p-4 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.8)] backdrop-blur-sm">
                 <div className={`mb-3 inline-flex rounded-lg bg-gradient-to-r ${cat.accent} px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-100`}>
                   {cat.name}
                 </div>
@@ -212,19 +159,14 @@ const TechnologyEcosystem = () => {
                     <TechPill key={item} label={item} />
                   ))}
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           ))}
         </div>
 
         {/* Mobile/tablet organized cards */}
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.9),rgba(11,16,32,0.96))] p-5 sm:col-span-2"
-          >
+          <div className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.9),rgba(11,16,32,0.96))] p-5 sm:col-span-2">
             <div className="flex items-center gap-4">
               <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-gradient-to-br from-blue-500/30 to-blue-400/20 text-lg font-bold text-white">
                 W
@@ -234,15 +176,11 @@ const TechnologyEcosystem = () => {
                 <p className="text-sm text-zinc-400">Central engineering identity connecting modern tools and platforms</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {categories.map((cat, i) => (
-            <motion.div
+          {categories.map((cat) => (
+            <div
               key={cat.name}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.04 }}
               className="rounded-2xl border border-white/10 bg-[linear-gradient(180deg,rgba(18,25,43,0.86),rgba(11,16,32,0.94))] p-5"
             >
               <div className={`mb-3 inline-flex rounded-lg bg-gradient-to-r ${cat.accent} px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-100`}>
@@ -253,7 +191,7 @@ const TechnologyEcosystem = () => {
                   <TechPill key={item} label={item} />
                 ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

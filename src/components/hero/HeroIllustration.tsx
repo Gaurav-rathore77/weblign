@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   HiOutlineArrowTopRightOnSquare,
@@ -16,20 +16,22 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const HeroIllustration = () => {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [showDecor, setShowDecor] = useState(false);
   const project = heroProjects[active];
   const total = heroProjects.length;
+
+  useEffect(() => {
+    // Render decorative desktop-only floating images only on >=sm to avoid mobile downloads.
+    const media = window.matchMedia('(min-width: 640px)');
+    const update = () => setShowDecor(media.matches);
+    update();
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
 
   const go = (direction: -1 | 1) => {
     setActive((current) => (current + direction + total) % total);
   };
-
-  const float = (distance: number, duration: number, delay = 0) =>
-    reduceMotion
-      ? undefined
-      : {
-          y: [0, -distance, 0],
-          transition: { duration, delay, repeat: Infinity, ease: 'easeInOut' as const },
-        };
 
   return (
     <div className="relative mx-auto w-full max-w-[38rem] lg:max-w-none" style={{ perspective: '1200px' }}>
@@ -43,6 +45,8 @@ const HeroIllustration = () => {
         }}
       />
 
+      {showDecor && (
+        <>
       {/* floating glass panel - top left */}
       <motion.div
         aria-hidden="true"
@@ -117,11 +121,13 @@ const HeroIllustration = () => {
         <span className="text-[10px] font-medium text-zinc-200">Secure & Responsive</span>
       </motion.div>
 
+              </>
+      )}
+
       {/* main 3D card */}
       <motion.div
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.965, y: 24 }}
+        initial={false}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.85, delay: 0.18, ease: EASE }}
         style={{ transformStyle: 'preserve-3d' }}
       >
         <div
@@ -153,7 +159,7 @@ const HeroIllustration = () => {
             <motion.div
               key={project.id}
               className="absolute inset-0"
-              initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+              initial={false}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, ease: EASE }}
             >
@@ -162,6 +168,7 @@ const HeroIllustration = () => {
                 alt={project.imageAlt}
                 fill
                 priority={active === 0}
+                fetchPriority={active === 0 ? 'high' : 'auto'}
                 sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) min(100vw - 3rem, 38rem), (max-width: 1280px) 55vw, 700px"
                 className="object-cover object-top"
               />

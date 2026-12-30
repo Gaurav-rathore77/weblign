@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -129,9 +130,6 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        {/* Meta Pixel — placed in <head> so the PageView fires on the first
-            paint rather than after hydration. */}
-        <script dangerouslySetInnerHTML={{ __html: metaPixelSnippet }} />
         <noscript>
           {/* Meta's own 1x1 fallback pixel. Plain <img> is intentional here:
               next/image cannot optimise a remote tracking pixel, and inside
@@ -161,6 +159,8 @@ export default function RootLayout({
           {children}
         </PublicChrome>
         <JSONLD />
+        {/* Meta Pixel loaded lazily to reduce mobile TBT; lead tracking still works after load. */}
+        <Script id="meta-pixel" strategy="lazyOnload" dangerouslySetInnerHTML={{ __html: metaPixelSnippet }} />
       </body>
     </html>
   );

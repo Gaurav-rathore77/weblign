@@ -128,33 +128,35 @@ const Hero = () => {
           <line x1="58%" y1="62%" x2="92%" y2="62%" stroke="url(#hero-line)" strokeWidth="1" />
         </svg>
 
-        {/* floating particles / network nodes */}
-        <div className="absolute inset-0">
-          {[
-            { left: '10%', top: '20%', size: 4, d: 7, delay: 0 },
-            { left: '80%', top: '16%', size: 5, d: 8, delay: 1 },
-            { left: '70%', top: '68%', size: 3, d: 6.5, delay: 0.6 },
-            { left: '22%', top: '76%', size: 4, d: 7.5, delay: 1.4 },
-            { left: '88%', top: '52%', size: 4, d: 8.5, delay: 1.8 },
-            { left: '56%', top: '84%', size: 3, d: 7, delay: 1.1 },
-          ].map((p, i) => (
-            <motion.span
-              key={i}
-              className="absolute rounded-full bg-blue-400/80 shadow-[0_0_12px_rgba(37,99,235,0.55)]"
-              style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
-              animate={reduceMotion ? undefined : { y: [0, -10, 0], opacity: [0.25, 0.85, 0.25] }}
-              transition={{ duration: p.d, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          ))}
-          <svg className="absolute inset-0 h-full w-full opacity-40" xmlns="http://www.w3.org/2000/svg">
-            <line x1="10%" y1="20%" x2="22%" y2="76%" stroke="rgba(37,99,235,0.2)" strokeWidth="1" />
-            <line x1="10%" y1="20%" x2="80%" y2="16%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
-            <line x1="80%" y1="16%" x2="88%" y2="52%" stroke="rgba(37,99,235,0.18)" strokeWidth="1" />
-            <line x1="88%" y1="52%" x2="70%" y2="68%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
-            <line x1="70%" y1="68%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
-            <line x1="22%" y1="76%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
-          </svg>
-        </div>
+        {/* floating particles / network nodes (desktop/pointer devices only to reduce mobile work) */}
+        {enableParallax && (
+          <div className="absolute inset-0">
+            {[
+              { left: '10%', top: '20%', size: 4, d: 7, delay: 0 },
+              { left: '80%', top: '16%', size: 5, d: 8, delay: 1 },
+              { left: '70%', top: '68%', size: 3, d: 6.5, delay: 0.6 },
+              { left: '22%', top: '76%', size: 4, d: 7.5, delay: 1.4 },
+              { left: '88%', top: '52%', size: 4, d: 8.5, delay: 1.8 },
+              { left: '56%', top: '84%', size: 3, d: 7, delay: 1.1 },
+            ].map((p, i) => (
+              <motion.span
+                key={i}
+                className="absolute rounded-full bg-blue-400/80 shadow-[0_0_12px_rgba(37,99,235,0.55)]"
+                style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
+                animate={reduceMotion ? undefined : { y: [0, -10, 0], opacity: [0.25, 0.85, 0.25] }}
+                transition={{ duration: p.d, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+              />
+            ))}
+            <svg className="absolute inset-0 h-full w-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+              <line x1="10%" y1="20%" x2="22%" y2="76%" stroke="rgba(37,99,235,0.2)" strokeWidth="1" />
+              <line x1="10%" y1="20%" x2="80%" y2="16%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
+              <line x1="80%" y1="16%" x2="88%" y2="52%" stroke="rgba(37,99,235,0.18)" strokeWidth="1" />
+              <line x1="88%" y1="52%" x2="70%" y2="68%" stroke="rgba(37,99,235,0.16)" strokeWidth="1" />
+              <line x1="70%" y1="68%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
+              <line x1="22%" y1="76%" x2="56%" y2="84%" stroke="rgba(37,99,235,0.14)" strokeWidth="1" />
+            </svg>
+          </div>
+        )}
 
         {/* subtle vignette / depth */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_35%_30%,rgba(255,255,255,0.04),transparent_55%)]" />

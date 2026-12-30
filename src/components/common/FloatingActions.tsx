@@ -1,18 +1,35 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import AIConcierge from './AIConcierge';
 import FloatingWhatsApp from './FloatingWhatsApp';
 import BackToTop from '@/components/layout/footer/BackToTop';
+
+const AIConcierge = dynamic(() => import('./AIConcierge'), { ssr: false });
 
 const GAP_PX = 14;
 
 const FloatingActions = () => {
   const pathname = usePathname();
   const [chatOpen, setChatOpen] = useState(false);
+  const [loadChat, setLoadChat] = useState(false);
 
   const isAdmin = pathname.startsWith('/admin');
+
+  useEffect(() => {
+    if (isAdmin || loadChat) return;
+    const enable = () => setLoadChat(true);
+    const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    events.forEach((e) => window.addEventListener(e, enable, { once: true, passive: true }));
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const idleId = w.requestIdleCallback ? w.requestIdleCallback(enable, { timeout: 3500 }) : window.setTimeout(enable, 3500);
+    return () => {
+      events.forEach((e) => window.removeEventListener(e, enable));
+      if (w.cancelIdleCallback && typeof idleId === 'number') w.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId as number);
+    };
+  }, [isAdmin, loadChat]);
 
   const positions = useMemo(() => {
     const base = 'max(1rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))';
@@ -52,12 +69,14 @@ const FloatingActions = () => {
         <FloatingWhatsApp />
       </div>
 
-      {/* Chatbot toggle + panel */}
-      <AIConcierge
-        buttonBottom={positions.chatBottom}
-        panelBottom={positions.panelBottom}
-        onOpenChange={setChatOpen}
-      />
+      {/* Chatbot toggle + panel (loaded on idle/interaction to reduce TBT) */}
+      {loadChat ? (
+        <AIConcierge
+          buttonBottom={positions.chatBottom}
+          panelBottom={positions.panelBottom}
+          onOpenChange={setChatOpen}
+        />
+      ) : null}
     </div>
   );
 };
